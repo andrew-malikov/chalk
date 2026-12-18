@@ -111,6 +111,7 @@ export function DiffPage({ active }: { active: boolean }): ReactElement {
               <PopoverContent
                 side="top"
                 sideOffset={10}
+                collisionBoundary={diffHostRef.current}
                 aria-label="Comments"
                 className={styles.comments}
               >

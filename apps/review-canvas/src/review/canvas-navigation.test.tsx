@@ -125,6 +125,14 @@ it("resumes the view and lens a reader left, on the version they left them", asy
     });
   };
 
+  const openLenses = async () => {
+    const trigger = () =>
+      container.querySelector<HTMLButtonElement>('button[aria-label="Lenses"]');
+
+    await vi.waitFor(() => expect(trigger()).toBeTruthy());
+    await act(async () => trigger()!.click());
+  };
+
   const lensToggle = () =>
     container.querySelector<HTMLButtonElement>(
       '[data-lens-id="api"] button[aria-pressed]',
@@ -142,6 +150,7 @@ it("resumes the view and lens a reader left, on the version they left them", asy
   expect(tab(container, "Commits")?.getAttribute("aria-pressed")).toBe("true");
 
   await act(async () => tab(container, "Diff")!.click());
+  await openLenses();
   await act(async () => {
     await vi.waitFor(() => expect(lensToggle()?.disabled).toBe(false));
   });
@@ -150,6 +159,7 @@ it("resumes the view and lens a reader left, on the version they left them", asy
   // The reader comes back to the Diff with the same lens applied.
   await open();
   expect(tab(container, "Diff")?.getAttribute("aria-pressed")).toBe("true");
+  await openLenses();
   await act(async () => {
     await vi.waitFor(() =>
       expect(lensToggle()?.getAttribute("aria-pressed")).toBe("true"),
@@ -167,6 +177,7 @@ it("resumes the view and lens a reader left, on the version they left them", asy
   });
   await open();
   expect(tab(container, "Diff")?.getAttribute("aria-pressed")).toBe("true");
+  await openLenses();
   await act(async () => {
     await vi.waitFor(() => expect(lensToggle()).toBeTruthy());
   });

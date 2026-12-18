@@ -1,0 +1,21 @@
+diff --git a/dist/managers/ResizeManager.js b/dist/managers/ResizeManager.js
+--- a/dist/managers/ResizeManager.js
++++ b/dist/managers/ResizeManager.js
+@@ -104,12 +104,14 @@ var ResizeManager = class ResizeManager {
+ 				const child2 = container2.firstElementChild;
+ 				if (!(container1 instanceof HTMLElement) || !(container2 instanceof HTMLElement) || !(child1 instanceof HTMLElement) || !(child2 instanceof HTMLElement)) continue;
+ 				let item = observedNodes.get(child1);
+-				if (item != null) {
++				// Either side can be replaced independently when its annotations change.
++				const samePair = item != null && item === observedNodes.get(child2);
++				observedNodes.delete(child1);
++				observedNodes.delete(child2);
++				if (samePair) {
+ 					if (item.type !== "annotations") throw new Error("ResizeManager.setup: an annotation child is observed as a code node");
+ 					this.observedNodes.set(child1, item);
+ 					this.observedNodes.set(child2, item);
+-					observedNodes.delete(child1);
+-					observedNodes.delete(child2);
+ 					const child1Height = layoutHeight(child1);
+ 					const child2Height = layoutHeight(child2);
+ 					if (child1Height !== item.column1.childHeight || child2Height !== item.column2.childHeight) {

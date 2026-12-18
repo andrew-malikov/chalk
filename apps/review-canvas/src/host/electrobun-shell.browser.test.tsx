@@ -541,7 +541,9 @@ test("Open in menu supports arrows, selection and Escape", async () => {
   await expect.poll(() => trigger.disabled).toBe(false);
   await act(async () => trigger.click());
   await expect.poll(() => document.activeElement?.textContent).toBe("VS Code");
-  await act(async () => userEvent.keyboard("{ArrowDown}{Enter}"));
+  await act(async () => userEvent.keyboard("{ArrowDown}"));
+  await expect.poll(() => document.activeElement?.textContent).toBe("Zed");
+  await act(async () => userEvent.keyboard("{Enter}"));
   expect(container.querySelector('[role="menu"]')).toBeNull();
   await vi.waitFor(() =>
     expect(rpc.request.openSource).toHaveBeenCalledWith({

@@ -1239,7 +1239,7 @@ async function readJjCommitRange(
       "-r",
       `::${headRef} ~ ::${baseRef}`,
       "-T",
-      'commit_id ++ "\\0" ++ parents.map(|p| p.commit_id()).join(" ") ++ "\\0" ++ author.name() ++ "\\0" ++ author.timestamp().format("%+") ++ "\\0" ++ description.first_line() ++ "\\0"',
+      'commit_id ++ "\\0" ++ parents.map(|p| p.commit_id()).join(" ") ++ "\\0" ++ author.name() ++ "\\0" ++ author.timestamp().format("%Y-%m-%dT%H:%M:%S%:z") ++ "\\0" ++ description.first_line() ++ "\\0"',
       "--ignore-working-copy",
     ],
     { cwd: rootPath, maxBuffer: 25 * 1024 * 1024, trim: false },

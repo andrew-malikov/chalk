@@ -13,7 +13,7 @@ export const controlStyles = {
   // Segments set in prose (the welcome page) grow a step.
   segmentLarge: "tw:h-[26px] tw:p-[0_12px] tw:text-[length:13px]",
   segmentTopbar:
-    "tw:h-[var(--review-header-height)] tw:p-0 tw:rounded-none tw:[&:focus-visible]:rounded-[6px] tw:text-[length:12px] tw:font-normal",
+    "tw:h-[var(--review-header-height)] tw:hover:bg-transparent tw:dark:hover:bg-transparent tw:p-0 tw:rounded-none tw:[&:focus-visible]:rounded-[6px] tw:text-[length:12px] tw:font-normal",
   segmentActive:
     "tw:bg-[color:var(--raised)] tw:[box-shadow:0_0_0_1px_var(--rule-soft)] tw:text-[color:var(--ink)] tw:font-semibold",
   segmentTopbarActive: "tw:bg-[color:var(--transparent)] tw:[box-shadow:none]",

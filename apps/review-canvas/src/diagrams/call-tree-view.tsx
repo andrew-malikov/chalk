@@ -82,7 +82,7 @@ export function CallTree({
                 type="button"
                 disabled={unavailable}
                 style={{
-                  paddingLeft: 14 + (stop.depth + 1) * 16,
+                  paddingLeft: 14 + (stop.depth + 1) * 16 + 4,
                   opacity: unavailable ? 0.45 : undefined,
                 }}
                 className={cn(
@@ -275,7 +275,7 @@ const styles = {
   // A hovered or focused call-site edge paints over the rows below it.
   entry:
     "tw:relative tw:[&:has(.canvas-call-edge:hover)]:z-[1] tw:[&:has(.canvas-call-edge:focus-visible)]:z-[1]",
-  row: "tw:relative tw:flex tw:items-center tw:w-full tw:h-[26px] tw:rounded-none tw:border-[0] tw:border-none tw:border-[color:currentcolor] tw:p-[0_12px_0_14px] tw:bg-[color:transparent] tw:[&:hover:not(:disabled)]:bg-[color:color-mix(in_srgb,_var(--ink)_3%,_transparent)] tw:font-[family-name:var(--font-mono)] tw:text-[length:12px] tw:font-normal tw:leading-[26px] tw:text-left tw:whitespace-nowrap",
+  row: "tw:relative tw:flex tw:justify-start tw:items-center tw:w-full tw:h-[26px] tw:rounded-none tw:border-[0] tw:border-none tw:border-[color:currentcolor] tw:p-[0_12px_0_14px] tw:bg-[color:transparent] tw:[&:hover:not(:disabled)]:bg-[color:color-mix(in_srgb,_var(--ink)_3%,_transparent)] tw:font-[family-name:var(--font-mono)] tw:text-[length:12px] tw:font-normal tw:leading-[26px] tw:text-left tw:whitespace-nowrap",
   rowCurrent: "tw:bg-[color:var(--marker-tint)] tw:font-semibold",
   name: "tw:flex-[0_1_auto] tw:min-w-[32px] tw:overflow-hidden tw:text-ellipsis",
   added: "tw:text-[color:var(--change-added)]",
